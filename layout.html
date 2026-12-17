@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07191e">
+<title>OK LAB 3D · 自由实验室</title>
+<style>/*THEME*/</style>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="brand" viewBox="0 0 40 40"><circle cx="17" cy="17" r="14" stroke-width="2.8"/><path d="M27 27l10 10M9 17l5 5 10-11" stroke-width="2.8"/></symbol>
+</defs></svg>
+<div id="lobby">
+ <div class="photo"><img id="poster" alt="实验装置光线追踪效果图"></div>
+ <div class="veil"></div>
+ <div class="logo"><svg><use href="#brand"/></svg>OK LAB<span>3D</span></div>
+ <div class="menuOptions"><button data-icon="gear" id="prefs">画面设置</button><button data-icon="full" class="full" aria-label="全屏"></button></div>
+ <div class="feature">
+  <div id="subject"></div>
+  <h1 id="name">一氧化碳还原氧化铁</h1>
+  <p id="summary"></p>
+  <div class="startrow"><button id="start" class="accent">进入实验台 <i data-icon="right"></i></button><button id="watch" class="soft" data-icon="play">自动演示</button></div>
+ </div>
+ <div id="choices" aria-label="实验选择"></div>
+ <div class="page"><span id="index">01</span> ／ 03 <button id="prev" data-icon="prev" aria-label="上个实验"></button><button id="nxt" data-icon="right" aria-label="下个实验"></button></div>
+</div>
+<div id="play" hidden>
+ <canvas id="world" aria-label="三维实验台，拖动旋转，滚轮缩放，点击器材操作"></canvas>
+ <svg id="wirePreview" hidden aria-hidden="true"><path id="previewLead" d="M0 0" stroke="#6dffde" stroke-width="3.6"/><circle id="wireTip" r="7" fill="#09232c" stroke="#6dffde" stroke-width="2"/></svg>
+ <div id="shade"></div>
+ <div class="top hud">
+  <button id="back" title="返回实验选择" data-icon="back" aria-label="返回"></button>
+  <div class="label"><span id="category"></span><strong id="title"></strong></div>
+  <div class="tools">
+   <button id="switchMode" data-icon="book">分步实验</button>
+   <button id="guide" data-icon="book">指引</button>
+   <button id="objects" data-icon="box">器材</button>
+   <button id="report" data-icon="note">报告</button>
+   <button id="demo" data-icon="play">演示</button>
+   <button id="shot" data-icon="camera" aria-label="保存快照" title="保存快照"></button>
+   <button id="gear" data-icon="gear" aria-label="画面设置" title="画面设置"></button>
+   <button class="full" data-icon="full" aria-label="全屏" title="全屏"></button>
+  </div>
+ </div>
+ <div id="flytools" class="hud"><button id="cameraMode" data-icon="fly">自由飞行</button><span id="manualBar"><button id="freeze">暂停</button><button id="rate" title="模拟速度">1×</button></span></div>
+ <div id="flightPad" class="hud" hidden><button data-key="KeyW">W 前进</button><button data-key="KeyS">S 后退</button><button data-key="KeyA">A 左移</button><button data-key="KeyD">D 右移</button><button data-key="KeyE">E 上升</button><button data-key="KeyQ">Q 下降</button></div>
+ <div id="stats" class="hud"></div>
+ <div id="mark"><i></i></div><div id="tooltip"></div>
+ <div id="viewportTools" class="hud">
+  <button id="float" data-icon="fly" aria-label="切换飞行视角" title="切换飞行视角（V）"></button>
+  <button id="seeall" data-icon="home" aria-label="回到全景" title="回到全景（R）"></button>
+  <button id="topview" data-icon="top" aria-label="俯视" title="俯视"></button>
+  <button id="closeup" data-icon="focus" aria-label="聚焦当前器材" title="聚焦当前器材（F）"></button>
+  <button data-icon="moon" id="night" aria-label="调整灯光" title="切换灯光"></button>
+  <button data-icon="eye" id="hide" aria-label="隐藏操作界面" title="隐藏操作界面（H）"></button>
+ </div>
+ <button id="restore" data-icon="eye" title="显示界面" aria-label="显示界面"></button>
+ <section id="bottom" class="hud">
+  <div id="freedom" hidden>
+   <div id="moves" hidden>
+     <button data-tool="move" title="拖动平移" data-icon="pan">平移</button>
+     <button data-tool="lift" title="也可用 Alt 拖动" data-icon="lift">升降</button>
+     <button data-tool="yaw" title="也可用 Shift 拖动" data-icon="orbit">旋转</button>
+     <button id="swirl" title="给液面一个轻微扰动" data-icon="waves" hidden>轻晃</button>
+     <button id="ccw" title="向左转 15°" aria-label="左转" data-icon="reset"></button><button id="cw" title="向右转 15°" aria-label="右转" data-icon="reset"></button>
+     <button id="focusItem" data-icon="focus" title="聚焦选中器材（F）" aria-label="观察选中器材"></button>
+     <button id="replace" data-icon="home" title="仅归位此器材（G）">归位</button>
+   </div></div>
+   <div class="moveHelp"><span data-icon="orbit">左键旋转</span><span data-icon="mouse">滚轮缩放</span><span data-icon="pan">右键平移</span></div>
+  <div id="control" hidden><label for="slider"></label><input id="slider" type="range" min="0" max="1000" step="1"><output></output></div>
+  <div class="panel">
+   <div id="selectionInfo"><div><small id="freeCount"></small><strong id="selection"></strong></div><button id="unpick" data-icon="close" aria-label="取消选择" title="取消选择"></button></div>
+   <button id="steps" title="查看步骤" aria-label="查看步骤"><span id="count"></span><strong id="operation"></strong><i data-icon="up"></i></button>
+   <div id="instruction"></div>
+   <div id="actions"></div>
+   <button id="reset" data-icon="reset" aria-label="重置实验" title="重置实验"></button>
+   <button id="advance" class="accent"></button>
+   <div id="progress"></div>
+  </div>
+ </section>
+ <div id="timeline" hidden class="hud"><button id="cinema" aria-label="自动运镜" title="自动运镜" data-icon="camera"></button><button id="slow"></button><button id="leaveDemo" data-icon="close">结束演示</button></div>
+</div>
+<dialog id="modal"><div class="heading"><b></b><button id="cross" data-icon="close" aria-label="关闭窗口"></button></div><div id="contents"></div></dialog>
+<div id="notice" role="status"></div>
+<div id="loading" hidden><div class="logo"><svg><use href="#brand"/></svg>OK LAB<span>3D</span></div><div class="line"></div><small>正在加载三维实验台</small></div>
+<noscript>请启用 JavaScript 后重新打开。</noscript>

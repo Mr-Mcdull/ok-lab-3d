@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.jpg binary
+*.hdr binary
+index.html -text linguist-generated=true

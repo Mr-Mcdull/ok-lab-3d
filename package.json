@@ -1,0 +1,19 @@
+{
+  "name": "ok-lab-3d",
+  "private": true,
+  "description": "可离线运行的三维虚拟实验室，包含化学、物理和生物实验。",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node verify.cjs && node waves.cjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "@napi-rs/canvas": "0.1.100"
+  }
+}
